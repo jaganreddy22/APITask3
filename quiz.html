@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Knowledge Quiz</title>
+    <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+    <header class="header">
+    <nav class="navbar">
+        <div class="logo">
+            🧠 <span>QuizMaster</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#quiz-screen">Quiz</a></li>
+            <li><a href="#results-screen">Results</a></li>
+            <li><a href="#">About</a></li>
+        </ul>
+    </nav>
+</header>
+
+    <div class="quiz-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="start-content">
+                <h1 class="quiz-title">🧠 Knowledge Quiz</h1>
+                <p class="quiz-description">
+                    Test your knowledge across multiple categories including Science, Geography, 
+                    History, Literature, and Mathematics. Each question has a 30-second timer!
+                </p>
+                <div class="quiz-stats">
+                    <div class="stat">
+                        <span class="stat-number">10</span>
+                        <span class="stat-label">Questions</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">30s</span>
+                        <span class="stat-label">Per Question</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">5</span>
+                        <span class="stat-label">Categories</span>
+                    </div>
+                </div>
+                <button id="start-btn" class="btn btn-primary">Start Quiz</button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <div class="quiz-info">
+                    <span id="question-counter" class="question-counter">Question 1 of 10</span>
+                    <span id="category-badge" class="category-badge">Science</span>
+                </div>
+                <div class="timer-container">
+                    <svg class="timer-circle" width="60" height="60">
+                        <circle class="timer-bg" cx="30" cy="30" r="25"></circle>
+                        <circle id="timer-progress" class="timer-progress" cx="30" cy="30" r="25"></circle>
+                    </svg>
+                    <span id="timer-text" class="timer-text">30</span>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <h2 id="question-text" class="question-text">What is the chemical symbol for gold?</h2>
+                <div id="options-container" class="options-container">
+                    <!-- Options will be generated dynamically -->
+                </div>
+            </div>
+
+            <div id="explanation-container" class="explanation-container hidden">
+                <div class="explanation-content">
+                    <h3>Explanation</h3>
+                    <p id="explanation-text">Au comes from the Latin word 'aurum', meaning gold.</p>
+                    <button id="next-btn" class="btn btn-secondary">Next Question</button>
+                </div>
+            </div>
+
+            <div class="score-display">
+                <div class="score-item">
+                    <span id="correct-count" class="score-number">0</span>
+                    <span class="score-label">Correct</span>
+                </div>
+                <div class="score-item">
+                    <span id="incorrect-count" class="score-number">0</span>
+                    <span class="score-label">Incorrect</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="results-content">
+                <div class="trophy-icon">🏆</div>
+                <h1 class="results-title">Quiz Complete!</h1>
+                <div id="final-score" class="final-score">0/10</div>
+                <div id="score-message" class="score-message">Great job!</div>
+                
+                <div class="performance-stats">
+                    <h3>Your Performance</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div id="correct-answers" class="stat-value">0</div>
+                            <div class="stat-title">Correct Answers</div>
+                        </div>
+                        <div class="stat-card">
+                            <div id="accuracy-percentage" class="stat-value">0%</div>
+                            <div class="stat-title">Accuracy Rate</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="restart-btn" class="btn btn-primary">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="quiz.js"></script>
+</body>
+</html>

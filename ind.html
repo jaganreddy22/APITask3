@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Data Dashboard</title>
+    <link rel="stylesheet" href="sty.css">
+</head>
+<body>
+    <div class="app-container">
+   
+        <header class="header">
+            <div class="container">
+                <h1 class="app-title">🌐 API Data Dashboard</h1>
+                <p class="app-subtitle">Real-time data from multiple APIs</p>
+            </div>
+        </header>
+
+        
+        <nav class="nav-tabs">
+            <div class="container">
+                <button class="tab-btn active" data-tab="weather">🌤️ Weather</button>
+                <button class="tab-btn" data-tab="jokes">😄 Jokes</button>
+                <button class="tab-btn" data-tab="quotes">💭 Quotes</button>
+                <button class="tab-btn" data-tab="facts">🧠 Facts</button>
+            </div>
+        </nav>
+
+      
+        <section id="weather-tab" class="tab-content active">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Live Weather Data</h2>
+                    <p>Get real-time weather information for any city worldwide</p>
+                </div>
+
+                <div class="weather-search">
+                    <div class="search-container">
+                        <input type="text" id="city-input" placeholder="Enter city name (e.g., London, New York)" class="search-input">
+                        <button id="search-weather" class="search-btn">Get Weather</button>
+                    </div>
+                </div>
+
+                <div id="weather-loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Fetching weather data...</p>
+                </div>
+
+                <div id="weather-error" class="error-message hidden">
+                    <div class="error-icon">⚠️</div>
+                    <h3>City Not Found</h3>
+                    <p>Please check the city name and try again.</p>
+                </div>
+
+                <div id="weather-display" class="weather-card hidden">
+                    <div class="weather-main">
+                        <div class="weather-info">
+                            <h3 id="weather-city" class="city-name">London</h3>
+                            <p id="weather-country" class="country-name">United Kingdom</p>
+                            <p id="weather-description" class="weather-desc">Partly Cloudy</p>
+                        </div>
+                        <div class="weather-temp">
+                            <span id="weather-temperature" class="temperature">22°C</span>
+                            <div id="weather-icon" class="weather-icon">☁️</div>
+                        </div>
+                    </div>
+                    
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <div class="detail-icon">🌡️</div>
+                            <div class="detail-content">
+                                <span class="detail-label">Feels like</span>
+                                <span id="feels-like" class="detail-value">25°C</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon">💧</div>
+                            <div class="detail-content">
+                                <span class="detail-label">Humidity</span>
+                                <span id="humidity" class="detail-value">65%</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon">💨</div>
+                            <div class="detail-content">
+                                <span class="detail-label">Wind Speed</span>
+                                <span id="wind-speed" class="detail-value">10 km/h</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon">📊</div>
+                            <div class="detail-content">
+                                <span class="detail-label">Pressure</span>
+                                <span id="pressure" class="detail-value">1013 hPa</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="jokes-tab" class="tab-content">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Daily Jokes</h2>
+                    <p>Brighten your day with fresh jokes from our API</p>
+                </div>
+
+                <div class="jokes-controls">
+                    <button id="get-joke" class="action-btn">Get New Joke</button>
+                    <select id="joke-category" class="category-select">
+                        <option value="Any">Any Category</option>
+                        <option value="Programming">Programming</option>
+                        <option value="Miscellaneous">Miscellaneous</option>
+                        <option value="Dark">Dark Humor</option>
+                        <option value="Pun">Puns</option>
+                        <option value="Spooky">Spooky</option>
+                    </select>
+                </div>
+
+                <div id="joke-loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Loading joke...</p>
+                </div>
+
+                <div id="joke-display" class="content-card">
+                    <div class="joke-content">
+                        <div id="joke-text" class="joke-text">
+                            Click "Get New Joke" to start laughing! 😊
+                        </div>
+                        <div id="joke-setup" class="joke-setup hidden"></div>
+                        <div id="joke-delivery" class="joke-delivery hidden"></div>
+                    </div>
+                    <div class="content-footer">
+                        <span id="joke-category-display" class="category-badge">Welcome</span>
+                        <span id="joke-type" class="type-badge">Info</span>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div id="jokes-count" class="stat-number">0</div>
+                        <div class="stat-label">Jokes Viewed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div id="favorite-joke-category" class="stat-text">None</div>
+                        <div class="stat-label">Favorite Category</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="quotes-tab" class="tab-content">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Inspirational Quotes</h2>
+                    <p>Get motivated with inspiring quotes from famous personalities</p>
+                </div>
+
+                <div class="quotes-controls">
+                    <button id="get-quote" class="action-btn">Get New Quote</button>
+                    <button id="get-random-quote" class="action-btn secondary">Random Quote</button>
+                </div>
+
+                <div id="quote-loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Loading quote...</p>
+                </div>
+
+                <div id="quote-display" class="content-card quote-card">
+                    <div class="quote-content">
+                        <div class="quote-icon">💭</div>
+                        <blockquote id="quote-text" class="quote-text">
+                            Click "Get New Quote" to get inspired! ✨
+                        </blockquote>
+                        <cite id="quote-author" class="quote-author">Welcome Message</cite>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div id="quotes-count" class="stat-number">0</div>
+                        <div class="stat-label">Quotes Read</div>
+                    </div>
+                    <div class="stat-card">
+                        <div id="favorite-author" class="stat-text">None</div>
+                        <div class="stat-label">Most Quoted Author</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Facts Tab -->
+        <section id="facts-tab" class="tab-content">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Random Facts</h2>
+                    <p>Discover interesting facts about numbers and the world</p>
+                </div>
+
+                <div class="facts-controls">
+                    <button id="get-number-fact" class="action-btn">Number Fact</button>
+                    <button id="get-date-fact" class="action-btn secondary">Date Fact</button>
+                    <input type="number" id="number-input" placeholder="Enter a number" class="number-input">
+                </div>
+
+                <div id="fact-loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Loading fact...</p>
+                </div>
+
+                <div id="fact-display" class="content-card">
+                    <div class="fact-content">
+                        <div class="fact-icon">🧠</div>
+                        <div id="fact-text" class="fact-text">
+                            Click "Number Fact" or "Date Fact" to learn something new! 🎓
+                        </div>
+                    </div>
+                    <div class="content-footer">
+                        <span id="fact-type" class="category-badge">Welcome</span>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div id="facts-count" class="stat-number">0</div>
+                        <div class="stat-label">Facts Learned</div>
+                    </div>
+                    <div class="stat-card">
+                        <div id="favorite-fact-type" class="stat-text">None</div>
+                        <div class="stat-label">Favorite Type</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2024 API Data Dashboard. Powered by multiple public APIs.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="scr.js"></script>
+</body>
+</html>
